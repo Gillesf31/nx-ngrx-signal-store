@@ -1,13 +1,11 @@
 import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { TodoFeature } from '@nx-ngrx-signal-store/todo-feature';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [RouterModule, TodoFeature],
+  imports: [RouterOutlet],
   selector: 'app-root',
   template: `
-    <h1>Todo Management</h1>
-    <lib-todo-feature></lib-todo-feature>
+    <router-outlet></router-outlet>
   `,
 })
 export class App {}

@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { TodoInterface } from '@nx-ngrx-signal-store/todo-util';
 
 @Component({
   selector: 'lib-todo-ui',
@@ -7,4 +8,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   templateUrl: './todo-ui.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TodoUi {}
+export class TodoUi {
+  public todo = input.required<TodoInterface>();
+
+  public deleteEvent = output<number>();
+  public toggleEvent = output<number>();
+}

@@ -1,101 +1,90 @@
-# NxNgrxSignalStore
+# Todo Management with Nx, Angular & NgRx Signal Store
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+A simple todo application demonstrating modern Angular development patterns using Nx monorepo architecture and NgRx Signal Store for state management.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+## Tech Stack
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/tutorials/angular-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+### **Nx Monorepo**
+- **Workspace Architecture** - Organized libraries with clear separation of concerns
+- **Domain-Driven Structure** - Features split into data-access, store, feature, ui, and util libraries
+- **Build Optimization** - Incremental builds and dependency graph management
+- **Dependency Boundaries** - ESLint rules enforce clean architecture patterns
 
-## Run tasks
+### **Angular 20**
+- **Standalone Components** - Modern architecture without NgModules
+- **Signal-Based Reactivity** - Latest reactive primitives for state management
+- **Lazy Loading** - Route-based code splitting for better performance
 
-To run the dev server for your app, use:
+### **NgRx Signal Store**
+- **Modern State Management** - Signal-based store with computed selectors
+- **Reactive Updates** - Automatic UI synchronization with state changes
+- **Structured State** - Clean separation of actions, state, and computed values
 
-```sh
-npx nx serve todo-management
+## Project Structure & Dependencies
+
+```
+libs/todo-management/todo/
+├── data-access/    # HTTP services and external data
+├── store/          # NgRx Signal Store implementation
+├── feature/        # Smart components with business logic
+├── ui/             # Presentational components
+└── util/           # Shared models and types
 ```
 
-To create a production bundle:
+### Library Types & Dependency Rules
 
-```sh
-npx nx build todo-management
+The project enforces strict dependency boundaries through ESLint configuration:
+
+#### **🎯 App** (`type:app`)
+- **Purpose**: Main application entry point
+- **Can depend on**: `feature` libraries only
+- **Example**: `apps/todo-management`
+
+#### **🏗️ Feature** (`type:feature`)
+- **Purpose**: Smart components that orchestrate business logic
+- **Can depend on**: `ui`, `data-access`, `store`, `util`
+- **Cannot depend on**: Other features or apps
+- **Example**: `libs/todo-management/todo/feature`
+
+#### **🏪 Store** (`type:store`)
+- **Purpose**: NgRx Signal Store state management
+- **Can depend on**: `data-access` for external data, other stores
+- **Cannot depend on**: UI or feature components
+- **Example**: `libs/todo-management/todo/store`
+
+#### **🌐 Data Access** (`type:data-access`)
+- **Purpose**: HTTP services and external API communication
+- **Can depend on**: `util` for models, other data-access services
+- **Cannot depend on**: UI, features, or stores
+- **Example**: `libs/todo-management/todo/data-access`
+
+#### **🎨 UI** (`type:ui`)
+- **Purpose**: Presentational components with no business logic
+- **Can depend on**: `util` for types/models only
+- **Cannot depend on**: Features, stores, or data-access
+- **Example**: `libs/todo-management/todo/ui`
+
+#### **🔧 Util** (`type:util`)
+- **Purpose**: Shared utilities, models, types, and constants
+- **Can depend on**: Other util libraries only
+- **Cannot depend on**: Any other library types
+- **Example**: `libs/todo-management/todo/util`
+
+This architecture ensures:
+- **Clean separation of concerns**
+- **Unidirectional data flow** 
+- **Reusable components**
+- **Testable business logic**
+- **Prevents circular dependencies**
+
+## Getting Started
+
+### Development Server
+```bash
+npx nx run todo-management:serve
 ```
 
-To see all available targets to run for a project, run:
-
-```sh
-npx nx show project todo-management
+### Graph
+```bash
+npx nx graph
 ```
-
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
-
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Add new projects
-
-While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
-
-Use the plugin's generator to create new projects.
-
-To generate a new application, use:
-
-```sh
-npx nx g @nx/angular:app demo
-```
-
-To generate a new library, use:
-
-```sh
-npx nx g @nx/angular:lib mylib
-```
-
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
-
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Set up CI!
-
-### Step 1
-
-To connect to Nx Cloud, run the following command:
-
-```sh
-npx nx connect
-```
-
-Connecting to Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
-
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Step 2
-
-Use the following command to configure a CI workflow for your workspace:
-
-```sh
-npx nx g ci-workflow
-```
-
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Install Nx Console
-
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
-
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Useful links
-
-Learn more:
-
-- [Learn more about this workspace setup](https://nx.dev/getting-started/tutorials/angular-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)

@@ -26,7 +26,7 @@ export default [
             },
             {
               sourceTag: 'type:feature',
-              onlyDependOnLibsWithTags: ['type:feature', 'type:ui', 'type:data-access'],
+              onlyDependOnLibsWithTags: ['type:feature', 'type:ui', 'type:data-access', 'type:store'  ,'type:util'],
             },
             {
               sourceTag: 'type:store',
@@ -34,11 +34,11 @@ export default [
             },
             {
               sourceTag: 'type:data-access',
-              onlyDependOnLibsWithTags: ['type:data-access'],
+              onlyDependOnLibsWithTags: ['type:data-access', 'type:util'],
             },
             {
               sourceTag: 'type:ui',
-              onlyDependOnLibsWithTags: ['type:ui'],
+              onlyDependOnLibsWithTags: ['type:ui', 'type:util'],
             },
             {
               sourceTag: 'type:util',

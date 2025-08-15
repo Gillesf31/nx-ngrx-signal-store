@@ -1,2 +1,68 @@
-<p>TodoFeature works!</p>
-<lib-todo-ui />
+<main class="w-2/3 mx-auto" role="main" aria-labelledby="todo-heading">
+  <h1 id="todo-heading" class="sr-only">Todo Management Application</h1>
+  
+  <header class="flex justify-between items-center mb-4 p-4 bg-base-200 rounded-lg gap-6" 
+          role="banner" 
+          aria-label="Todo statistics and actions">
+    <div class="text-sm" role="status" aria-live="polite" aria-label="Todo statistics">
+      <span class="font-semibold">{{ todosCount() }}</span> total, 
+      <span class="font-semibold text-success">{{ completedCount() }}</span> completed,
+      <span class="font-semibold text-info">{{ pendingCount() }}</span> pending
+    </div>
+    <nav class="flex gap-2" role="navigation" aria-label="Todo actions">
+      @if (completedCount() > 0) {
+        <button (click)="clearCompletedTodos()" 
+                class="btn btn-outline btn-sm"
+                type="button"
+                [attr.aria-label]="'Clear ' + completedCount() + ' completed todos'">
+          Clear Completed
+        </button>
+      }
+      @if (todosCount() > 0) {
+        <button (click)="clearTodos()" 
+                class="btn btn-error btn-sm"
+                type="button"
+                [attr.aria-label]="'Clear all ' + todosCount() + ' todos'">
+          Clear All
+        </button>
+      }
+      <button (click)="addTodo()" 
+              class="btn btn-primary btn-sm"
+              type="button"
+              aria-label="Add a new todo item">
+        Add Todo
+      </button>
+    </nav>
+  </header>
+  
+  @if (isLoading()) {
+    <div class="flex justify-center items-center py-12" 
+         role="status" 
+         aria-live="polite" 
+         aria-label="Loading todos">
+      <span class="loading loading-spinner loading-lg text-primary" aria-hidden="true"></span>
+      <span class="sr-only">Loading todos...</span>
+    </div>
+  } @else {
+    <section aria-label="Todo list" role="region">
+      @if (todoList().length > 0) {
+        <ul role="list" class="space-y-0">
+          @for (todo of todoList(); track todo.id) {
+            <li>
+              <lib-todo-ui (deleteEvent)="removeTodo($event)" 
+                          (toggleEvent)="toggleTodo($event)" 
+                          [todo]="todo" />
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="text-center py-8 text-gray-500" 
+             role="status" 
+             aria-live="polite">
+          <p class="text-lg">No todos yet!</p>
+          <p class="text-sm">Add some todos to get started.</p>
+        </div>
+      }
+    </section>
+  }
+</main>

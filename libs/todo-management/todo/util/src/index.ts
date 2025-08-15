@@ -1,1 +1,1 @@
-export * from './lib/todo-util/todo-util';
+export type { TodoInterface } from './lib/todo.model'

@@ -1,1 +1,1 @@
-export * from './lib/todo-store/todo-store';
+export { TodoStore } from './lib/todo.store'
