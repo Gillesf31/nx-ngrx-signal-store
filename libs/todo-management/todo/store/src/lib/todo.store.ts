@@ -45,7 +45,7 @@ export const TodoStore = signalStore(
         tap(() => patchState(store, () => ({ isLoading: true }))),
         switchMap(() => todoService.getTodos()),
         // NOTE: Simulate delay
-        delay(1000),
+        delay(600),
         tapResponse<TodoInterface[]>({
           next: (todos) => patchState(store, { todos, isLoading: false }),
           error: () => patchState(store, { isLoading: false }),
