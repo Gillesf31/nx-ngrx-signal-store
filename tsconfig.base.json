@@ -14,7 +14,23 @@
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
-    "paths": {}
+    "paths": {
+      "@nx-ngrx-signal-store/todo-data-access": [
+        "libs/todo-management/todo/data-access/src/index.ts"
+      ],
+      "@nx-ngrx-signal-store/todo-feature": [
+        "libs/todo-management/todo/feature/src/index.ts"
+      ],
+      "@nx-ngrx-signal-store/todo-store": [
+        "libs/todo-management/todo/store/src/index.ts"
+      ],
+      "@nx-ngrx-signal-store/todo-ui": [
+        "libs/todo-management/todo/ui/src/index.ts"
+      ],
+      "@nx-ngrx-signal-store/todo-util": [
+        "libs/todo-management/todo/util/src/index.ts"
+      ]
+    }
   },
   "exclude": ["node_modules", "tmp"]
 }

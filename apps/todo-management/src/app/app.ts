@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+import { TodoFeature } from '@nx-ngrx-signal-store/todo-feature';
 
 @Component({
-  imports: [NxWelcome, RouterModule],
+  imports: [RouterModule, TodoFeature],
   selector: 'app-root',
-  templateUrl: './app.html',
-  styleUrl: './app.css',
+  template: `
+    <h1>Todo Management</h1>
+    <lib-todo-feature></lib-todo-feature>
+  `,
 })
-export class App {
-  protected title = 'todo-management';
-}
+export class App {}
