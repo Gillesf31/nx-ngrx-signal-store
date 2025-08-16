@@ -30,7 +30,7 @@ export default [
             },
             {
               sourceTag: 'type:store',
-              onlyDependOnLibsWithTags: ['type:store', 'type:data-access'],
+              onlyDependOnLibsWithTags: ['type:store', 'type:data-access', "type:util"],
             },
             {
               sourceTag: 'type:data-access',
